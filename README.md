@@ -78,65 +78,74 @@ abhay-portfolio-v2/
 │   │   ├── Navbar.tsx       # Navigation bar
 │   │   └── SectionHeader.tsx
 │   ├── data/
-│   │   ├── projects.ts      # Project data
-│   │   ├── certifications.ts# Certification data
-│   │   └── skills.ts        # Skills data
+│   │   ├── projects.js      # Project data
+│   │   ├── certifications.js# Certification data
+│   │   └── skills.js        # Skills data
 │   ├── hooks/               # Custom hooks (extensible)
 │   ├── layouts/             # Layout components (extensible)
 │   ├── pages/               # Route pages (extensible)
 │   ├── sections/            # Page sections
-│   │   ├── Hero.tsx
-│   │   ├── About.tsx
-│   │   ├── Education.tsx
-│   │   ├── TechStack.tsx
-│   │   ├── Projects.tsx
-│   │   ├── Certifications.tsx
-│   │   ├── Leadership.tsx
-│   │   ├── Achievements.tsx
-│   │   ├── Resume.tsx
-│   │   ├── Contact.tsx
-│   │   └── Footer.tsx
+│   │   ├── Hero.jsx
+│   │   ├── About.jsx
+│   │   ├── Education.jsx
+│   │   ├── TechStack.jsx
+│   │   ├── Projects.jsx
+│   │   ├── Certifications.jsx
+│   │   ├── Leadership.jsx
+│   │   ├── Achievements.jsx
+│   │   ├── Resume.jsx
+│   │   ├── Contact.jsx
+│   │   └── Footer.jsx
 │   ├── utils/               # Utility functions (extensible)
-│   ├── App.tsx              # Root application component
-│   ├── main.tsx             # Entry point
+│   ├── App.jsx              # Root application component
+│   ├── main.jsx             # Entry point
 │   └── index.css            # Global styles
 ├── .gitignore
 ├── index.html
 ├── package.json
-├── tsconfig.json
-├── vite.config.ts
+├── vite.config.js
 └── README.md
 ```
 
 ## Deployment
 
-### Deploy to Vercel
+### Prerequisites
 
-1. Push the repository to GitHub:
+Push the repository to GitHub first:
 
 ```bash
-git add .
-git commit -m "Initial commit: complete portfolio website"
-git branch -M main
 git remote add origin https://github.com/AbhayHegde05/abhay-portfolio-v2.git
 git push -u origin main
 ```
 
-2. Go to [vercel.com](https://vercel.com) and import the GitHub repository.
+### Deploy to Vercel
 
-3. Vercel will auto-detect Vite. No additional configuration needed.
+1. Go to [vercel.com](https://vercel.com) and import the GitHub repository.
+2. Vercel auto-detects Vite — no configuration needed.
+3. Click **Deploy**.
+4. Your site will be live at `https://abhay-portfolio-v2.vercel.app`.
 
-4. Click **Deploy**.
+### Deploy to Render
 
-Your site will be live at `https://abhay-portfolio-v2.vercel.app`.
+1. Go to [render.com](https://render.com) and click **New +** > **Static Site**.
+2. Connect your GitHub repository.
+3. Configure:
+   - **Build Command**: `npm install && npm run build`
+   - **Publish Directory**: `dist`
+4. Click **Create Static Site**.
+5. Your site will be live at `https://abhay-portfolio-v2.onrender.com`.
+
+### Custom Domain
+
+Both platforms support custom domains via the dashboard settings.
 
 ## Customization
 
 ### Adding Projects
 
-Edit `src/data/projects.ts`:
+Edit `src/data/projects.js`:
 
-```ts
+```js
 {
   id: 4,
   title: "Your Project",
@@ -151,9 +160,9 @@ Edit `src/data/projects.ts`:
 
 ### Adding Certifications
 
-Edit `src/data/certifications.ts`:
+Edit `src/data/certifications.js`:
 
-```ts
+```js
 {
   id: 5,
   title: "Certification Title",
@@ -171,7 +180,7 @@ Replace `src/assets/resume/resume.pdf` with your actual resume PDF.
 
 ### Adding Certificate Images
 
-Place certificate images in `src/assets/certificates/` and update paths in `src/data/certifications.ts`.
+Place certificate images in `src/assets/certificates/` and update paths in `src/data/certifications.js`.
 
 ## Future Improvements
 
