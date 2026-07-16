@@ -30,5 +30,9 @@ npm-debug.log*
 .cache/
 *.tsbuildinfo
 
-# Agent / tooling internal dirs (not part of the project)
+# Build output
+dist/
+
+# Tooling / agent internal dirs (not part of the project)
 .aionrs/
+.kombai/
