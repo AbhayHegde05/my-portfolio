@@ -1,63 +1,61 @@
 import { motion } from 'framer-motion';
-import { SectionHeader } from '../components/SectionHeader';
+import Reveal from '../components/Reveal';
+import { portfolioData } from '../data/portfolio.js';
 
-export const About = () => {
+export default function About() {
+  const { profile, skills } = portfolioData;
+
   return (
-    <section id="about" className="py-32 px-6">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="space-y-8"
-        >
-          <SectionHeader accent="WHO I AM" title="Engineering" subtitle="Impactful Code." />
+    <section id="about" className="section-pad">
+      <div className="container-x">
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: '3rem', alignItems: 'start' }}>
+          <Reveal>
+            <span className="section-eyebrow">About Me</span>
+            <h2 className="section-title">More than a frontend face</h2>
+            {profile.bio.map((para, i) => (
+              <p key={i} className="section-lead" style={{ marginBottom: '1rem' }}>
+                {para}
+              </p>
+            ))}
 
-          <p className="text-slate-400 text-lg leading-relaxed">
-            I am a third-year Information Science student at The National Institute of Engineering, Mysuru, with a
-            strong focus on <strong className="text-white">MERN Stack Development</strong> and AI.
-            <br />
-            <br />
-            My journey started with a curiosity for how software solves real-world problems. Today, I build complete
-            applications from frontend to backend, maintaining a CGPA of <strong className="text-white">8.90</strong>{' '}
-            while leading technical initiatives.
-          </p>
+            <div style={{ display: 'flex', gap: '2rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '1.3rem', color: 'var(--accent-2)' }}>{profile.college}</div>
+                <div style={{ color: 'var(--muted)', fontSize: '.85rem' }}>{profile.degree}</div>
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '1.3rem' }}>DOB</div>
+                <div style={{ color: 'var(--muted)', fontSize: '.85rem' }}>
+                  {new Date(profile.dob).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </div>
+              </div>
+            </div>
+          </Reveal>
 
-          <div className="flex gap-10">
-            <div>
-              <div className="text-4xl font-heading font-black text-white">8.90</div>
-              <div className="text-xs text-slate-500 uppercase tracking-widest mt-1">CGPA</div>
+          <Reveal delay={0.1}>
+            <div className="glass-card" style={{ padding: '1.8rem' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1.4rem' }}>Skill Proficiency</h3>
+              {skills.map((s, i) => (
+                <div className="skill-row" key={s.name}>
+                  <div className="skill-head">
+                    <span>{s.name}</span>
+                    <span style={{ color: 'var(--muted)' }}>{s.level}%</span>
+                  </div>
+                  <div className="skill-bar">
+                    <motion.div
+                      className="skill-fill"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${s.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.1, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
-            <div>
-              <div className="text-4xl font-heading font-black text-white">10+</div>
-              <div className="text-xs text-slate-500 uppercase tracking-widest mt-1">Projects</div>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative group"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-mint to-slate rounded-[40px] opacity-20 blur-2xl group-hover:opacity-40 transition-opacity" />
-          <div className="relative h-[600px] w-full polygon-mask bg-white/5 overflow-hidden border border-white/10">
-            <img
-              src="https://images.unsplash.com/photo-1753513291124-4f615bf1f6de?auto=format&w=800&q=80"
-              alt="Holographic Brain"
-              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute bottom-10 left-10">
-              <p className="text-mint font-mono text-xs mb-2 uppercase">Neural_Net_v2.0</p>
-              <h3 className="font-heading font-black text-white text-2xl uppercase">AI & Emerging Tech</h3>
-            </div>
-          </div>
-        </motion.div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
-};
+}

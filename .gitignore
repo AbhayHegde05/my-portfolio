@@ -29,3 +29,6 @@ npm-debug.log*
 # Misc
 .cache/
 *.tsbuildinfo
+
+# Agent / tooling internal dirs (not part of the project)
+.aionrs/
