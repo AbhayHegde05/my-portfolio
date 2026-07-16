@@ -29,8 +29,8 @@ export const profile = {
   photo: '/assets/images/abhay.jpg',
   college: 'The National Institute of Engineering, Mysuru',
   degree: 'B.E. in Information Science and Engineering',
-  // Confirm/adjust this date — kept in frontend by design.
-  dob: '2005-09-15',
+  // Kept in frontend by design.
+  dob: '2005-10-28',
   location: 'Mysuru, Karnataka, India',
   email: 'abhayhegde.05@gmail.com',
   phone: '+91 8792117628',
