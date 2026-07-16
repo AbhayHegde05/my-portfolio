@@ -35,9 +35,9 @@ export const profile = {
   email: 'abhayhegde.05@gmail.com',
   phone: '+91 8792117628',
   socials: {
-    github: 'https://github.com/abhayhegde05',
-    linkedin: 'https://www.linkedin.com/in/abhay-praveen-hegde',
-    leetcode: 'https://leetcode.com/abhayhegde',
+    github: 'https://github.com/AbhayHegde05',
+    linkedin: 'https://www.linkedin.com/in/abhay-hegde-6b2b26298/',
+    leetcode: 'https://leetcode.com/u/ABHAY_HEGDE/',
   },
   // Quick stats shown in the hero / about
   stats: [
