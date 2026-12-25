@@ -43,7 +43,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="hero-eyebrow">Portfolio · 2025</span>
+          <span className="hero-eyebrow">Portfolio · 2026</span>
           <h1 className="hero-name">
             {profile.name.split(' ').map((w, i) => (
               <span key={i} className="hero-name-word">

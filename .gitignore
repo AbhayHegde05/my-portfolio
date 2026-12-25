@@ -36,3 +36,4 @@ dist/
 # Tooling / agent internal dirs (not part of the project)
 .aionrs/
 .kombai/
+.claude/

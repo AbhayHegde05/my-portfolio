@@ -167,7 +167,7 @@ Edit `src/data/certifications.js`:
   id: 5,
   title: "Certification Title",
   issuer: "Issuing Organization",
-  date: "2025",
+  date: "2026",
   image: "/assets/certificates/cert.png",
   verificationLink: "https://verify.example.com/...",
   skills: ["Skill 1", "Skill 2"]
