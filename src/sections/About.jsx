@@ -1,9 +1,13 @@
-import { motion } from 'framer-motion';
 import Reveal from '../components/Reveal';
 import { portfolioData } from '../data/portfolio.js';
 
 export default function About() {
   const { profile, skills } = portfolioData;
+
+  const groupedSkills = skills.reduce((acc, s) => {
+    (acc[s.category] = acc[s.category] || []).push(s.name);
+    return acc;
+  }, {});
 
   return (
     <section id="about" className="section-pad">
@@ -34,24 +38,21 @@ export default function About() {
 
           <Reveal delay={0.1}>
             <div className="glass-card" style={{ padding: '1.8rem' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1.4rem' }}>Skill Proficiency</h3>
-              {skills.map((s, i) => (
-                <div className="skill-row" key={s.name}>
-                  <div className="skill-head">
-                    <span>{s.name}</span>
-                    <span style={{ color: 'var(--muted)' }}>{s.level}%</span>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1.4rem' }}>Core Skills</h3>
+              <div className="skill-groups">
+                {Object.entries(groupedSkills).map(([category, items]) => (
+                  <div className="skill-group" key={category}>
+                    <div className="skill-cat">{category}</div>
+                    <div className="skill-chips">
+                      {items.map((name) => (
+                        <span className="skill-chip" key={name}>
+                          {name}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="skill-bar">
-                    <motion.div
-                      className="skill-fill"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${s.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.1, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>

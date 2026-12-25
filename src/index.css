@@ -379,14 +379,21 @@ body {
 .project-links a { color: var(--txt); margin-left: .8rem; transition: color .2s; }
 .project-links a:hover { color: var(--accent); }
 
-/* ---- Skill bars ---- */
-.skill-row { margin-bottom: 1.1rem; }
-.skill-head { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: .4rem; }
-.skill-bar { height: 6px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
-.skill-fill {
-  height: 100%; border-radius: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  width: 0; transition: width 1.1s cubic-bezier(.22,1,.36,1);
+/* ---- Skills matrix ---- */
+.skill-groups { display: flex; flex-direction: column; gap: 1.1rem; }
+.skill-group { display: flex; flex-direction: column; gap: .45rem; }
+.skill-cat {
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--accent); font-weight: 600;
+}
+.skill-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.skill-chip {
+  font-size: .82rem; padding: .35rem .8rem; border-radius: 8px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--glass-brd);
+  color: var(--txt); transition: border-color .2s, background .2s, color .2s;
+}
+.skill-chip:hover {
+  border-color: var(--accent-2); background: rgba(245,179,1,.08); color: #E9D9A3;
 }
 
 /* ---- Generic grid cards (certs, achievements, etc.) ---- */
