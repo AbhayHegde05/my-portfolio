@@ -44,12 +44,16 @@ export default function Projects() {
                 <div className="project-foot">
                   <span className="project-status">{p.status}</span>
                   <div className="project-links">
-                    <a href={p.links.repo} target="_blank" rel="noreferrer" aria-label="Source">
-                      <Github className="w-4 h-4" />
-                    </a>
-                    <a href={p.links.live} target="_blank" rel="noreferrer" aria-label="Live">
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+                    {p.links.repo && p.links.repo !== '#' && (
+                      <a href={p.links.repo} target="_blank" rel="noreferrer" aria-label="Source">
+                        <Github className="w-4 h-4" />
+                      </a>
+                    )}
+                    {p.links.live && p.links.live !== '#' && (
+                      <a href={p.links.live} target="_blank" rel="noreferrer" aria-label="Live">
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.article>
